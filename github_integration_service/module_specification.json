@@ -1,0 +1,74 @@
+{
+  "microservice_type": "github-integration-service",
+  "domain": "external-integrations",
+  "module_type": "INTEGRATION",
+  "tdd_tests": [
+    {
+      "test_name": "test_repository_creation_success",
+      "description": "Successfully create new GitHub repository",
+      "expected_behavior": "Returns repository URL and creation confirmation"
+    },
+    {
+      "test_name": "test_branch_creation_and_management",
+      "description": "Create, update, and manage GitHub branches",
+      "expected_behavior": "Branch operations complete successfully with proper SHA handling"
+    },
+    {
+      "test_name": "test_file_upload_multiple_files",
+      "description": "Upload multiple files to GitHub repository in single commit",
+      "expected_behavior": "All files are committed atomically with proper tree structure"
+    },
+    {
+      "test_name": "test_rate_limit_handling",
+      "description": "Handle GitHub API rate limits gracefully",
+      "expected_behavior": "Implements exponential backoff and queuing for rate-limited requests"
+    },
+    {
+      "test_name": "test_error_recovery_network_failures",
+      "description": "Recover from network failures and API errors",
+      "expected_behavior": "Retries failed operations and provides meaningful error messages"
+    }
+  ],
+  "requirements": {
+    "performance": "< 5s response time for file uploads",
+    "security": "Secure token handling, API request validation",
+    "integration": ["github-api", "authentication-manager", "rate-limiter"],
+    "scalability": "Handle 1000+ concurrent GitHub operations",
+    "compliance": "GitHub API best practices, proper error handling"
+  },
+  "infrastructure": {
+    "database": "none",
+    "cache": "redis",
+    "message_queue": "rabbitmq",
+    "monitoring": ["prometheus", "grafana"]
+  },
+  "apis": {
+    "endpoints": [
+      {
+        "path": "/api/v1/github/repositories",
+        "method": "POST",
+        "description": "Create new GitHub repository"
+      },
+      {
+        "path": "/api/v1/github/repositories/{repo}/branches",
+        "method": "POST",
+        "description": "Create new branch in repository"
+      },
+      {
+        "path": "/api/v1/github/repositories/{repo}/files",
+        "method": "POST",
+        "description": "Upload files to repository branch"
+      },
+      {
+        "path": "/api/v1/github/repositories/{repo}/pull-requests",
+        "method": "POST",
+        "description": "Create pull request for branch"
+      },
+      {
+        "path": "/api/v1/github/status",
+        "method": "GET",
+        "description": "Check GitHub API status and rate limits"
+      }
+    ]
+  }
+}
