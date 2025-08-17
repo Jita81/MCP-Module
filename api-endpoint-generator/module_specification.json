@@ -1,0 +1,74 @@
+{
+  "microservice_type": "api-endpoint-generator",
+  "domain": "api-development",
+  "module_type": "SUPPORTING",
+  "tdd_tests": [
+    {
+      "test_name": "test_fastapi_route_generation",
+      "description": "Generate FastAPI route handlers from API specifications",
+      "expected_behavior": "Creates properly structured FastAPI routes with correct decorators"
+    },
+    {
+      "test_name": "test_request_validation_logic",
+      "description": "Generate request validation using Pydantic models",
+      "expected_behavior": "Creates validation models matching API specification requirements"
+    },
+    {
+      "test_name": "test_response_model_creation",
+      "description": "Generate response models for API endpoints",
+      "expected_behavior": "Creates response models with proper status codes and data structures"
+    },
+    {
+      "test_name": "test_middleware_integration",
+      "description": "Generate middleware for authentication and rate limiting",
+      "expected_behavior": "Creates middleware components for cross-cutting concerns"
+    },
+    {
+      "test_name": "test_openapi_documentation_generation",
+      "description": "Generate OpenAPI documentation from endpoint specifications",
+      "expected_behavior": "Creates comprehensive API documentation with examples"
+    }
+  ],
+  "requirements": {
+    "performance": "< 500ms response time for API generation",
+    "security": "Input validation, authentication integration",
+    "integration": ["template-engine", "json-parser", "authentication-manager"],
+    "scalability": "Generate APIs for 50+ endpoints concurrently",
+    "compliance": "REST API best practices, OpenAPI 3.0 standards"
+  },
+  "infrastructure": {
+    "database": "none",
+    "cache": "redis",
+    "message_queue": "none",
+    "monitoring": ["prometheus", "grafana"]
+  },
+  "apis": {
+    "endpoints": [
+      {
+        "path": "/api/v1/generate/routes",
+        "method": "POST",
+        "description": "Generate API routes from endpoint specifications"
+      },
+      {
+        "path": "/api/v1/generate/models",
+        "method": "POST",
+        "description": "Generate Pydantic models for requests/responses"
+      },
+      {
+        "path": "/api/v1/generate/middleware",
+        "method": "POST",
+        "description": "Generate middleware components"
+      },
+      {
+        "path": "/api/v1/generate/documentation",
+        "method": "POST",
+        "description": "Generate OpenAPI documentation"
+      },
+      {
+        "path": "/api/v1/generate/validation",
+        "method": "POST",
+        "description": "Generate input validation logic"
+      }
+    ]
+  }
+}
