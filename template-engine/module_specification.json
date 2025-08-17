@@ -1,0 +1,74 @@
+{
+  "microservice_type": "template-engine",
+  "domain": "code-templating",
+  "module_type": "SUPPORTING",
+  "tdd_tests": [
+    {
+      "test_name": "test_template_variable_substitution",
+      "description": "Replace template variables with dynamic values",
+      "expected_behavior": "All template variables are correctly substituted with provided values"
+    },
+    {
+      "test_name": "test_conditional_template_rendering",
+      "description": "Render templates with conditional logic",
+      "expected_behavior": "Conditional blocks are rendered based on specification flags"
+    },
+    {
+      "test_name": "test_template_inheritance_system",
+      "description": "Support template inheritance and extension",
+      "expected_behavior": "Child templates extend parent templates correctly"
+    },
+    {
+      "test_name": "test_loop_iteration_in_templates",
+      "description": "Handle loop iterations for arrays in specifications",
+      "expected_behavior": "Array data is correctly iterated in template loops"
+    },
+    {
+      "test_name": "test_template_security_injection_prevention",
+      "description": "Prevent code injection through template variables",
+      "expected_behavior": "Malicious input is sanitized and templates remain secure"
+    }
+  ],
+  "requirements": {
+    "performance": "< 100ms response time for template rendering",
+    "security": "Safe template execution, input sanitization",
+    "integration": ["json-parser", "file-system"],
+    "scalability": "Render 500+ templates concurrently",
+    "compliance": "Template security best practices"
+  },
+  "infrastructure": {
+    "database": "none",
+    "cache": "redis",
+    "message_queue": "none",
+    "monitoring": ["prometheus", "grafana"]
+  },
+  "apis": {
+    "endpoints": [
+      {
+        "path": "/api/v1/templates/render",
+        "method": "POST",
+        "description": "Render template with provided variables"
+      },
+      {
+        "path": "/api/v1/templates/validate",
+        "method": "POST",
+        "description": "Validate template syntax"
+      },
+      {
+        "path": "/api/v1/templates/list",
+        "method": "GET",
+        "description": "List available templates by module type"
+      },
+      {
+        "path": "/api/v1/templates/{template_id}",
+        "method": "GET",
+        "description": "Get specific template content"
+      },
+      {
+        "path": "/api/v1/templates/preview",
+        "method": "POST",
+        "description": "Preview template rendering without execution"
+      }
+    ]
+  }
+}
