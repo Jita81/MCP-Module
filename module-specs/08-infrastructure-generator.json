@@ -1,0 +1,74 @@
+{
+  "microservice_type": "infrastructure-generator",
+  "domain": "devops-automation",
+  "module_type": "SUPPORTING",
+  "tdd_tests": [
+    {
+      "test_name": "test_docker_configuration_generation",
+      "description": "Generate Docker configurations from infrastructure specifications",
+      "expected_behavior": "Creates optimized Dockerfiles and docker-compose files"
+    },
+    {
+      "test_name": "test_kubernetes_manifest_creation",
+      "description": "Generate Kubernetes manifests for deployment",
+      "expected_behavior": "Creates deployment, service, and ingress manifests"
+    },
+    {
+      "test_name": "test_terraform_infrastructure_code",
+      "description": "Generate Terraform code for cloud infrastructure",
+      "expected_behavior": "Creates cloud resources configuration for specified provider"
+    },
+    {
+      "test_name": "test_ci_cd_pipeline_generation",
+      "description": "Generate CI/CD pipeline configurations",
+      "expected_behavior": "Creates GitHub Actions workflows for build and deployment"
+    },
+    {
+      "test_name": "test_monitoring_configuration_setup",
+      "description": "Generate monitoring and logging configurations",
+      "expected_behavior": "Creates Prometheus, Grafana, and logging configurations"
+    }
+  ],
+  "requirements": {
+    "performance": "< 2s response time for infrastructure generation",
+    "security": "Secure infrastructure configurations, secret management",
+    "integration": ["template-engine", "json-parser"],
+    "scalability": "Generate infrastructure for 100+ services",
+    "compliance": "Infrastructure as Code best practices, security standards"
+  },
+  "infrastructure": {
+    "database": "none",
+    "cache": "redis",
+    "message_queue": "none",
+    "monitoring": ["prometheus", "grafana"]
+  },
+  "apis": {
+    "endpoints": [
+      {
+        "path": "/api/v1/infra/docker",
+        "method": "POST",
+        "description": "Generate Docker configurations"
+      },
+      {
+        "path": "/api/v1/infra/kubernetes",
+        "method": "POST",
+        "description": "Generate Kubernetes manifests"
+      },
+      {
+        "path": "/api/v1/infra/terraform",
+        "method": "POST",
+        "description": "Generate Terraform infrastructure code"
+      },
+      {
+        "path": "/api/v1/infra/cicd",
+        "method": "POST",
+        "description": "Generate CI/CD pipeline configurations"
+      },
+      {
+        "path": "/api/v1/infra/monitoring",
+        "method": "POST",
+        "description": "Generate monitoring configurations"
+      }
+    ]
+  }
+}

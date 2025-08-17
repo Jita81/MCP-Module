@@ -1,0 +1,74 @@
+{
+  "microservice_type": "monitoring-metrics",
+  "domain": "system-observability",
+  "module_type": "TECHNICAL",
+  "tdd_tests": [
+    {
+      "test_name": "test_performance_metrics_collection",
+      "description": "Collect system performance metrics",
+      "expected_behavior": "CPU, memory, and response time metrics are captured accurately"
+    },
+    {
+      "test_name": "test_usage_analytics_tracking",
+      "description": "Track system usage patterns and analytics",
+      "expected_behavior": "User interactions and feature usage are tracked properly"
+    },
+    {
+      "test_name": "test_health_check_endpoints",
+      "description": "Provide comprehensive health check information",
+      "expected_behavior": "Health checks report system status and dependencies"
+    },
+    {
+      "test_name": "test_alert_management_system",
+      "description": "Manage alerts for system anomalies",
+      "expected_behavior": "Alerts are triggered for threshold breaches and system issues"
+    },
+    {
+      "test_name": "test_dashboard_data_provision",
+      "description": "Provide data for monitoring dashboards",
+      "expected_behavior": "Dashboard APIs return properly formatted metrics data"
+    }
+  ],
+  "requirements": {
+    "performance": "< 10ms response time for metrics collection",
+    "security": "Secure metrics data, access control for sensitive metrics",
+    "integration": ["prometheus", "grafana", "logging-system"],
+    "scalability": "Collect 1M+ metrics per minute",
+    "compliance": "Metrics retention policies, privacy protection"
+  },
+  "infrastructure": {
+    "database": "prometheus",
+    "cache": "redis",
+    "message_queue": "rabbitmq",
+    "monitoring": ["prometheus", "grafana"]
+  },
+  "apis": {
+    "endpoints": [
+      {
+        "path": "/api/v1/metrics/performance",
+        "method": "GET",
+        "description": "Get system performance metrics"
+      },
+      {
+        "path": "/api/v1/metrics/usage",
+        "method": "GET",
+        "description": "Get usage analytics data"
+      },
+      {
+        "path": "/api/v1/health",
+        "method": "GET",
+        "description": "System health check endpoint"
+      },
+      {
+        "path": "/api/v1/alerts",
+        "method": "GET",
+        "description": "Get active alerts and notifications"
+      },
+      {
+        "path": "/api/v1/metrics/dashboard",
+        "method": "GET",
+        "description": "Get dashboard-formatted metrics"
+      }
+    ]
+  }
+}

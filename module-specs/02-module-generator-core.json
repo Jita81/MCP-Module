@@ -1,0 +1,74 @@
+{
+  "microservice_type": "module-generator-core",
+  "domain": "code-generation",
+  "module_type": "CORE",
+  "tdd_tests": [
+    {
+      "test_name": "test_json_spec_parsing_success",
+      "description": "Successfully parse valid JSON specification into module structure",
+      "expected_behavior": "Returns parsed module configuration with all components"
+    },
+    {
+      "test_name": "test_template_rendering_with_variables",
+      "description": "Render module templates with dynamic variables",
+      "expected_behavior": "Templates are populated with correct values from specification"
+    },
+    {
+      "test_name": "test_file_structure_generation",
+      "description": "Generate complete file structure for all module types",
+      "expected_behavior": "Creates correct directory structure with all required files"
+    },
+    {
+      "test_name": "test_ai_completion_guide_creation",
+      "description": "Generate AI completion guides with implementation instructions",
+      "expected_behavior": "Creates detailed implementation guide with AI_TODO markers"
+    },
+    {
+      "test_name": "test_invalid_specification_handling",
+      "description": "Handle invalid or incomplete JSON specifications",
+      "expected_behavior": "Returns validation errors with specific improvement suggestions"
+    }
+  ],
+  "requirements": {
+    "performance": "< 2s response time for module generation",
+    "security": "Input sanitization, safe template rendering",
+    "integration": ["json-parser", "template-engine", "github-integration"],
+    "scalability": "Generate 100+ modules concurrently",
+    "compliance": "Code quality standards, consistent patterns"
+  },
+  "infrastructure": {
+    "database": "none",
+    "cache": "redis",
+    "message_queue": "none",
+    "monitoring": ["prometheus", "grafana"]
+  },
+  "apis": {
+    "endpoints": [
+      {
+        "path": "/api/v1/generate/module",
+        "method": "POST",
+        "description": "Generate single module from JSON specification"
+      },
+      {
+        "path": "/api/v1/generate/system",
+        "method": "POST",
+        "description": "Generate multi-module system"
+      },
+      {
+        "path": "/api/v1/generate/validate",
+        "method": "POST",
+        "description": "Validate JSON specification before generation"
+      },
+      {
+        "path": "/api/v1/generate/preview",
+        "method": "POST",
+        "description": "Preview module structure without generation"
+      },
+      {
+        "path": "/api/v1/generate/templates",
+        "method": "GET",
+        "description": "List available module templates"
+      }
+    ]
+  }
+}

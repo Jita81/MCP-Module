@@ -1,0 +1,74 @@
+{
+  "microservice_type": "cache-manager",
+  "domain": "performance-optimization",
+  "module_type": "TECHNICAL",
+  "tdd_tests": [
+    {
+      "test_name": "test_template_caching_retrieval",
+      "description": "Cache and retrieve module templates efficiently",
+      "expected_behavior": "Templates are cached on first access and retrieved quickly"
+    },
+    {
+      "test_name": "test_github_api_response_caching",
+      "description": "Cache GitHub API responses to reduce rate limiting",
+      "expected_behavior": "API responses are cached with appropriate TTL values"
+    },
+    {
+      "test_name": "test_user_session_caching",
+      "description": "Cache user session data for quick access",
+      "expected_behavior": "Session data is cached and expires appropriately"
+    },
+    {
+      "test_name": "test_cache_invalidation_strategies",
+      "description": "Implement cache invalidation when data changes",
+      "expected_behavior": "Stale cache entries are invalidated when source data changes"
+    },
+    {
+      "test_name": "test_cache_memory_management",
+      "description": "Manage cache memory usage and eviction policies",
+      "expected_behavior": "Cache uses LRU eviction when memory limits are reached"
+    }
+  ],
+  "requirements": {
+    "performance": "< 1ms response time for cache operations",
+    "security": "Secure cache storage, encrypted sensitive data",
+    "integration": ["redis", "memory-store", "monitoring"],
+    "scalability": "Handle 50,000+ cache operations per second",
+    "compliance": "Data retention policies, cache security standards"
+  },
+  "infrastructure": {
+    "database": "none",
+    "cache": "redis",
+    "message_queue": "none",
+    "monitoring": ["prometheus", "grafana"]
+  },
+  "apis": {
+    "endpoints": [
+      {
+        "path": "/api/v1/cache/set",
+        "method": "POST",
+        "description": "Store data in cache with TTL"
+      },
+      {
+        "path": "/api/v1/cache/get/{key}",
+        "method": "GET",
+        "description": "Retrieve data from cache"
+      },
+      {
+        "path": "/api/v1/cache/delete/{key}",
+        "method": "DELETE",
+        "description": "Remove data from cache"
+      },
+      {
+        "path": "/api/v1/cache/invalidate",
+        "method": "POST",
+        "description": "Invalidate cache entries by pattern"
+      },
+      {
+        "path": "/api/v1/cache/stats",
+        "method": "GET",
+        "description": "Get cache performance statistics"
+      }
+    ]
+  }
+}

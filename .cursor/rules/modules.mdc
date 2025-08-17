@@ -1,0 +1,6 @@
+---
+alwaysApply: true
+---
+We are using thie standardised modules framework for this project. This is the integration layer so we need to build that first.
+
+https://github.com/Jita81/Standardized-Modules-Framework-v1.0.0

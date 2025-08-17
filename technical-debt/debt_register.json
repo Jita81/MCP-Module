@@ -1,0 +1,91 @@
+{
+  "debt_register": {
+    "last_updated": "2024-12-28T00:00:00Z",
+    "total_debt_hours": 5.0,
+    "debt_ratio": "8.3%",
+    "debt_trend": "stable",
+    "items": [
+      {
+        "id": "TD-001",
+        "category": "implementation",
+        "priority": "medium",
+        "title": "MCP Protocol Implementation Placeholder",
+        "description": "Core MCP protocol communication is currently using placeholder implementations. Actual WebSocket/HTTP communication needs to be implemented.",
+        "location": "src/mcp_module/core.py",
+        "methods": [
+          "establish_connection()",
+          "send_message()",
+          "receive_message()",
+          "close_connection()"
+        ],
+        "estimated_effort": "4 hours",
+        "impact": "high",
+        "created_date": "2024-12-28T00:00:00Z",
+        "assigned_to": "ai_completion",
+        "status": "open",
+        "tags": ["mcp-protocol", "networking", "core-functionality"]
+      },
+      {
+        "id": "TD-002", 
+        "category": "infrastructure",
+        "priority": "low",
+        "title": "Audit Trail Persistence",
+        "description": "Audit trail is currently stored in memory only. Persistent storage implementation needed for production use.",
+        "location": "src/mcp_module/core.py",
+        "methods": ["_save_audit_trail()"],
+        "estimated_effort": "1 hour",
+        "impact": "medium",
+        "created_date": "2024-12-28T00:00:00Z",
+        "assigned_to": "ai_completion", 
+        "status": "open",
+        "tags": ["audit", "persistence", "production-readiness"]
+      }
+    ]
+  },
+  "debt_categories": {
+    "implementation": {
+      "count": 1,
+      "total_effort": "4 hours",
+      "description": "Missing or placeholder implementations"
+    },
+    "infrastructure": {
+      "count": 1,
+      "total_effort": "1 hour", 
+      "description": "Infrastructure and operational concerns"
+    },
+    "documentation": {
+      "count": 0,
+      "total_effort": "0 hours",
+      "description": "Missing or incomplete documentation"
+    },
+    "testing": {
+      "count": 0,
+      "total_effort": "0 hours",
+      "description": "Missing or insufficient test coverage"
+    },
+    "performance": {
+      "count": 0,
+      "total_effort": "0 hours",
+      "description": "Performance optimization opportunities"
+    },
+    "security": {
+      "count": 0,
+      "total_effort": "0 hours",
+      "description": "Security vulnerabilities or improvements"
+    }
+  },
+  "debt_thresholds": {
+    "max_debt_ratio": "20%",
+    "max_complexity": 10,
+    "max_duplication": "5%",
+    "max_high_priority_items": 3,
+    "max_critical_items": 0
+  },
+  "current_status": {
+    "debt_ratio": "8.3%",
+    "within_thresholds": true,
+    "high_priority_items": 0,
+    "critical_items": 0,
+    "next_review_date": "2024-12-29T00:00:00Z"
+  }
+}

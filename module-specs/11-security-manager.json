@@ -1,0 +1,74 @@
+{
+  "microservice_type": "security-manager",
+  "domain": "security-infrastructure",
+  "module_type": "TECHNICAL",
+  "tdd_tests": [
+    {
+      "test_name": "test_aes_encryption_decryption",
+      "description": "Encrypt and decrypt sensitive data using AES-256",
+      "expected_behavior": "Data is encrypted securely and decrypted correctly"
+    },
+    {
+      "test_name": "test_input_sanitization_xss_prevention",
+      "description": "Sanitize user input to prevent XSS attacks",
+      "expected_behavior": "Malicious scripts are neutralized in user input"
+    },
+    {
+      "test_name": "test_rate_limiting_enforcement",
+      "description": "Enforce rate limits per user and endpoint",
+      "expected_behavior": "Blocks requests exceeding rate limits with proper headers"
+    },
+    {
+      "test_name": "test_access_control_validation",
+      "description": "Validate user permissions for resource access",
+      "expected_behavior": "Allows authorized access and denies unauthorized requests"
+    },
+    {
+      "test_name": "test_security_audit_logging",
+      "description": "Log security events for audit trail",
+      "expected_behavior": "Security events are logged with proper context and timestamps"
+    }
+  ],
+  "requirements": {
+    "performance": "< 20ms response time for security operations",
+    "security": "AES-256 encryption, OWASP security standards",
+    "integration": ["authentication-manager", "logging-system"],
+    "scalability": "Secure 10,000+ concurrent operations",
+    "compliance": "OWASP Top 10, security audit standards"
+  },
+  "infrastructure": {
+    "database": "none",
+    "cache": "redis",
+    "message_queue": "none",
+    "monitoring": ["prometheus", "grafana"]
+  },
+  "apis": {
+    "endpoints": [
+      {
+        "path": "/api/v1/security/encrypt",
+        "method": "POST",
+        "description": "Encrypt sensitive data"
+      },
+      {
+        "path": "/api/v1/security/decrypt",
+        "method": "POST",
+        "description": "Decrypt encrypted data"
+      },
+      {
+        "path": "/api/v1/security/sanitize",
+        "method": "POST",
+        "description": "Sanitize user input"
+      },
+      {
+        "path": "/api/v1/security/validate-access",
+        "method": "POST",
+        "description": "Validate user access permissions"
+      },
+      {
+        "path": "/api/v1/security/audit",
+        "method": "GET",
+        "description": "Get security audit logs"
+      }
+    ]
+  }
+}

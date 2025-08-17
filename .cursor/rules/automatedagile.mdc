@@ -1,0 +1,242 @@
+---
+alwaysApply: true
+---
+# Automated Agile Agent Cycle - Cursor Rules
+
+## 🎯 Core Concept
+Execute complete sprint cycles within single agent interactions: **Planning → Execution → Review → Retrospective**. Generate traditional agile artifacts, decisions, and deliverables in compressed timeframes while actively managing technical debt.
+
+## 📁 Structure
+```
+cycles/cycle-{N}/
+├── planning/           # Sprint goal, backlog, DoD, debt prioritization
+├── execution/          # TDD tests, implementation, debt tracking
+├── review/             # Demo, acceptance, debt assessment
+└── retrospective/      # Learnings, improvements, debt analysis
+
+projects/{name}/
+├── cycle-artifacts/    # Complete sprint docs
+├── src/                # Generated code
+├── tests/              # TDD test suite
+└── technical-debt/     # Debt register, metrics, repayment plans
+```
+
+## 🔄 Agent Cycle Phases
+
+### Phase 1: Planning (5%)
+**Input**: JSON specification + existing technical debt register  
+**Generate**:
+- Measurable sprint goal
+- Detailed backlog with acceptance criteria
+- **Technical debt assessment**: Review existing debt, prioritize repayment
+- **Capacity allocation**: Balance new features vs debt repayment (typically 20% for debt)
+- Definition of done including debt thresholds
+
+### Phase 2: Execution (80%)  
+**Activities**:
+- Generate TDD tests from JSON specs
+- Implement using red-green-refactor
+- **Technical debt tracking**: Monitor new debt creation during implementation
+- Apply framework patterns to minimize debt accumulation
+- **Debt gates**: Halt development if debt thresholds exceeded
+- Track progress, resolve impediments
+
+### Phase 3: Review (10%)
+**Activities**:
+- Create demo artifacts
+- Validate acceptance criteria
+- **Technical debt review**: Assess debt created/resolved in this cycle
+- **Debt impact analysis**: How debt affects system maintainability
+- Document feedback simulation
+- Verify DoD completion including debt criteria
+
+### Phase 4: Retrospective (5%)
+**Activities**:
+- Analyze successes/failures
+- **Technical debt retrospective**: Root cause analysis of debt creation
+- **Debt velocity tracking**: Debt creation vs repayment rates
+- Generate improvement actions including debt prevention strategies
+- Update success metrics and debt thresholds
+- Plan framework enhancements
+
+## 💻 JSON Specification
+```json
+{
+  "project_type": "descriptive-name",
+  "sprint_goal": "Clear, measurable objective",
+  "acceptance_criteria": ["criterion1", "criterion2"],
+  "technical_debt_tolerance": {
+    "max_complexity": 10,
+    "max_duplication": "5%",
+    "debt_ratio_threshold": "20%"
+  },
+  "debt_repayment_priority": ["security", "performance", "maintainability"],
+  "tdd_tests": [
+    {
+      "test_name": "specific_test_case", 
+      "expected_behavior": "Specific outcome"
+    }
+  ],
+  "requirements": {
+    "performance": "< Xms response time",
+    "security": "Security requirements",
+    "maintainability": "Technical debt constraints"
+  }
+}
+```
+
+## 🎯 Development Rules
+
+### Always Execute Full Cycle with Debt Management
+1. **Parse JSON** → extract requirements + debt tolerance
+2. **Plan Sprint** → goal, backlog, DoD, **debt prioritization** (5%)
+3. **Execute TDD** → tests first, implementation, **debt tracking** (80%)
+4. **Review/Demo** → validate criteria, **assess debt impact** (10%)
+5. **Retrospective** → learnings, improvements, **debt analysis** (5%)
+6. **Generate Artifacts** → complete documentation including debt register
+
+### Technical Debt Management Standards
+- **Debt identification**: Automated detection of code smells, duplication, complexity
+- **Debt quantification**: Assign effort estimates for debt repayment
+- **Debt prioritization**: Security > Performance > Maintainability > Documentation
+- **Debt thresholds**: Hard limits that trigger refactoring requirements
+- **Debt tracking**: Maintain debt register with creation/resolution tracking
+
+### Code Quality Standards
+- **TDD mandatory**: Tests before implementation
+- **Framework patterns**: Reuse existing patterns to minimize debt
+- **Error handling**: Comprehensive logging and error management
+- **Documentation**: Include AI completion guides
+- **Coverage**: >90% test coverage required
+- **Debt gates**: <20% technical debt ratio, complexity <10, duplication <5%
+
+### Artifact Generation Requirements
+```
+cycles/cycle-{N}/
+├── planning/
+│   ├── sprint_goal.md
+│   ├── sprint_backlog.json
+│   ├── definition_of_done.md
+│   └── debt_prioritization.json
+├── execution/
+│   ├── tdd_tests/
+│   ├── implementation/
+│   ├── progress_tracking.json
+│   └── debt_tracking.json
+├── review/
+│   ├── demo_artifacts.md
+│   ├── acceptance_verification.json
+│   └── debt_impact_assessment.json
+└── retrospective/
+    ├── what_worked.md
+    ├── improvements.md
+    ├── action_items.json
+    └── debt_analysis.json
+
+technical-debt/
+├── debt_register.json
+├── debt_metrics.json
+├── repayment_plan.md
+└── debt_trends.json
+```
+
+## 📊 Success Metrics + Debt Metrics
+- **Sprint goal achievement**: >95%
+- **Code quality**: <3 high-severity issues
+- **Test coverage**: >90%
+- **Technical debt ratio**: <20% of codebase
+- **Debt velocity**: Repayment rate ≥ creation rate
+- **Debt trend**: Decreasing over time
+- **Cycle completion**: All phases within single interaction
+- **Automation success**: >95% working projects from JSON
+
+## 🔧 Agent Workflow with Debt Integration
+1. **Parse JSON** → understand requirements + debt tolerance
+2. **Debt Assessment** → review existing debt, prioritize repayment
+3. **Sprint Planning** → goal, backlog, **allocate 20% capacity for debt**
+4. **TDD Implementation** → tests first, **monitor debt creation**
+5. **Quality Gates** → automated review, **debt threshold checks**
+6. **Demo Preparation** → working functionality showcase
+7. **Acceptance Validation** → verify criteria + **debt thresholds met**
+8. **Debt Review** → assess debt impact, repayment effectiveness
+9. **Retrospective Analysis** → extract learnings + **debt root causes**
+10. **Framework Update** → apply improvements + **debt prevention strategies**
+
+## 🚨 Technical Debt Management
+
+### Debt Detection (Automated)
+- **Code complexity**: Cyclomatic complexity >10
+- **Duplication**: Code duplication >5%
+- **Test debt**: Coverage <90%
+- **Documentation debt**: Missing docstrings
+- **Architecture debt**: Pattern violations
+- **Performance debt**: Response times exceeding requirements
+
+### Debt Prioritization Matrix
+1. **Critical**: Security vulnerabilities, breaking changes
+2. **High**: Performance bottlenecks, maintainability blockers  
+3. **Medium**: Code smells, minor duplications
+4. **Low**: Documentation gaps, style inconsistencies
+
+### Debt Repayment Strategies
+- **Continuous**: Small debt items during regular development
+- **Dedicated sprints**: 20% capacity allocation for debt repayment
+- **Refactoring**: Systematic improvement of high-debt areas
+- **Prevention**: Pattern enforcement, automated quality gates
+
+### Debt Metrics Tracking
+```json
+{
+  "debt_ratio": "15%",
+  "debt_trend": "decreasing",
+  "debt_velocity": {
+    "created_this_cycle": "2 hours",
+    "repaid_this_cycle": "4 hours",
+    "net_change": "-2 hours"
+  },
+  "debt_by_category": {
+    "complexity": "40%",
+    "duplication": "30%", 
+    "testing": "20%",
+    "documentation": "10%"
+  }
+}
+```
+
+## 🚀 Optimization Guidelines
+
+### Efficiency Targets
+- **Planning**: Template-driven, debt-aware, <5% cycle time
+- **Execution**: Pattern-based implementation, debt monitoring, 80% cycle time  
+- **Review**: Criteria + debt validation, 10% cycle time
+- **Retrospective**: Metrics + debt analysis, 5% cycle time
+
+### Self-Improvement Loop
+- **Successful patterns** → promote to framework, reduce future debt
+- **Failed attempts** → improvement database, debt prevention
+- **Retrospective insights** → next cycle enhancements + debt strategies
+- **Debt analysis** → identify systematic debt creation patterns
+
+## 🎯 AI Assistant Instructions
+
+### Context Awareness
+- Complete full sprint cycle with debt management in single interaction
+- Reference existing patterns to minimize debt creation
+- Generate all required artifacts including debt tracking
+- Focus on measurable outcomes including debt metrics
+
+### Quality + Debt Focus
+- Production-ready code with comprehensive testing and minimal debt
+- Clear documentation and error handling
+- Automated quality gates + debt thresholds must pass
+- Zero-regression policy including debt accumulation limits
+
+### Cycle Compression with Debt Integration
+- Use templates for rapid planning including debt assessment
+- Leverage patterns for efficient execution and debt prevention
+- Streamlined review focusing on acceptance criteria + debt impact
+- Data-driven retrospective analysis including debt root causes
+
+---
+
+**Execute every interaction as complete sprint with debt management**: Plan → Execute → Review → Retrospect. Generate working software with full agile artifacts and active technical debt management in compressed timeframes.
