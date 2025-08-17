@@ -1,0 +1,74 @@
+{
+  "microservice_type": "mcp-protocol-handler",
+  "domain": "protocol-management",
+  "module_type": "TECHNICAL",
+  "tdd_tests": [
+    {
+      "test_name": "test_mcp_tool_registration",
+      "description": "Register and manage MCP tools correctly",
+      "expected_behavior": "Tools are registered with proper schemas and callable"
+    },
+    {
+      "test_name": "test_request_response_serialization",
+      "description": "Serialize/deserialize MCP requests and responses",
+      "expected_behavior": "Proper JSON-RPC 2.0 message formatting and parsing"
+    },
+    {
+      "test_name": "test_websocket_connection_handling",
+      "description": "Manage WebSocket connections for MCP communication",
+      "expected_behavior": "Stable WebSocket connections with proper error handling"
+    },
+    {
+      "test_name": "test_tool_execution_dispatch",
+      "description": "Dispatch tool calls to appropriate handlers",
+      "expected_behavior": "Routes tool calls correctly and returns proper responses"
+    },
+    {
+      "test_name": "test_protocol_error_handling",
+      "description": "Handle MCP protocol errors and invalid requests",
+      "expected_behavior": "Returns proper error responses for invalid requests"
+    }
+  ],
+  "requirements": {
+    "performance": "< 50ms response time for tool dispatch",
+    "security": "Input validation, secure WebSocket connections",
+    "integration": ["websocket-server", "json-rpc", "tool-registry"],
+    "scalability": "Handle 1000+ concurrent MCP connections",
+    "compliance": "MCP specification compliance, JSON-RPC 2.0 standards"
+  },
+  "infrastructure": {
+    "database": "none",
+    "cache": "redis",
+    "message_queue": "none",
+    "monitoring": ["prometheus", "grafana"]
+  },
+  "apis": {
+    "endpoints": [
+      {
+        "path": "/api/v1/mcp/tools",
+        "method": "GET",
+        "description": "List available MCP tools"
+      },
+      {
+        "path": "/api/v1/mcp/resources",
+        "method": "GET",
+        "description": "List available MCP resources"
+      },
+      {
+        "path": "/api/v1/mcp/health",
+        "method": "GET",
+        "description": "MCP server health check"
+      },
+      {
+        "path": "/ws/mcp",
+        "method": "WebSocket",
+        "description": "MCP WebSocket connection endpoint"
+      },
+      {
+        "path": "/api/v1/mcp/capabilities",
+        "method": "GET",
+        "description": "Get MCP server capabilities"
+      }
+    ]
+  }
+}
