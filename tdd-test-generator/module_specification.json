@@ -1,0 +1,74 @@
+{
+  "microservice_type": "tdd-test-generator",
+  "domain": "test-automation",
+  "module_type": "SUPPORTING",
+  "tdd_tests": [
+    {
+      "test_name": "test_pytest_test_generation",
+      "description": "Generate pytest test files from TDD specifications",
+      "expected_behavior": "Creates properly structured pytest test files with all test cases"
+    },
+    {
+      "test_name": "test_mock_object_creation",
+      "description": "Generate appropriate mock objects for dependencies",
+      "expected_behavior": "Creates mock objects for external services and databases"
+    },
+    {
+      "test_name": "test_fixture_generation",
+      "description": "Generate test fixtures and test data",
+      "expected_behavior": "Creates reusable fixtures for common test scenarios"
+    },
+    {
+      "test_name": "test_assertion_logic_creation",
+      "description": "Generate proper assertion logic from expected behaviors",
+      "expected_behavior": "Creates comprehensive assertions matching expected behaviors"
+    },
+    {
+      "test_name": "test_coverage_report_integration",
+      "description": "Generate coverage reporting configuration",
+      "expected_behavior": "Creates coverage configuration targeting >90% coverage"
+    }
+  ],
+  "requirements": {
+    "performance": "< 1s response time for test generation",
+    "security": "Safe test code generation",
+    "integration": ["template-engine", "json-parser"],
+    "scalability": "Generate tests for 100+ modules concurrently",
+    "compliance": "Testing best practices, pytest standards"
+  },
+  "infrastructure": {
+    "database": "none",
+    "cache": "redis",
+    "message_queue": "none",
+    "monitoring": ["prometheus", "grafana"]
+  },
+  "apis": {
+    "endpoints": [
+      {
+        "path": "/api/v1/tests/generate",
+        "method": "POST",
+        "description": "Generate test files from TDD specification"
+      },
+      {
+        "path": "/api/v1/tests/fixtures",
+        "method": "POST",
+        "description": "Generate test fixtures for module"
+      },
+      {
+        "path": "/api/v1/tests/mocks",
+        "method": "POST",
+        "description": "Generate mock objects for dependencies"
+      },
+      {
+        "path": "/api/v1/tests/coverage",
+        "method": "POST",
+        "description": "Generate coverage configuration"
+      },
+      {
+        "path": "/api/v1/tests/validate",
+        "method": "POST",
+        "description": "Validate TDD test specifications"
+      }
+    ]
+  }
+}
